@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Induwara Dinu | CEO & Full-Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #ffcc00;
+            --dark: #050505;
+            --card-bg: #111;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 10px; color: var(--primary); }
+        #typewriter { font-size: 1.5rem; height: 30px; color: var(--accent); font-weight: bold; }
+
+        .btn-main {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+        .btn-main:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(0, 210, 255, 0.7); }
+
+        /* CEO Section */
+        .section-title { color: var(--primary); margin-top: 80px; font-size: 2.5rem; text-align: center; }
+        .ceo-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 40px; }
+        .ceo-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            width: 300px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .ceo-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+
+        /* Project Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; padding: 40px; max-width: 1200px; margin: auto; }
+        .project-item {
+            background: #1a1a1a;
+            height: 250px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-item:hover { border-color: var(--accent); transform: scale(1.02); }
+        .project-tag { position: absolute; top: 15px; right: 15px; background: var(--accent); color: black; padding: 5px 10px; font-size: 0.7rem; font-weight: bold; border-radius: 5px; }
+
+        /* Pricing Section */
+        .pricing-container { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; padding: 40px; }
+        .price-card {
+            background: #111;
+            padding: 40px 20px;
+            border-radius: 20px;
+            width: 280px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+        .price-card.featured { border: 2px solid var(--primary); transform: scale(1.05); }
+        .price { font-size: 2rem; font-weight: bold; color: var(--primary); margin: 20px 0; }
+        .price-card ul { list-style: none; padding: 0; text-align: left; color: #ccc; margin-bottom: 20px;}
+        .price-card ul li::before { content: "✔️ "; color: var(--primary); }
+
+        /* Popup Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .about-box {
+            background: #111;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 30px; cursor: pointer; color: white; }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <p style="letter-spacing: 5px;">OFFICIAL PORTFOLIO</p>
+        <h1>INDUWARA DINETH</h1>
+        <div id="typewriter"></div>
+        <button class="btn-main" onclick="openAbout()">CREATOR ABOUT</button>
+    </div>
+
+    <h2 class="section-title">MY CEO VENTURES</h2>
+    <div class="ceo-container">
+        <div class="ceo-card">
+            <h3 style="color: var(--accent);">CEO</h3>
+            <h4>Dinuu Topup Center</h4>
+            <p>Official Digital Product & Gaming Service Provider.</p>
+        </div>
+        <div class="ceo-card">
+            <h3 style="color: var(--accent);">FOUNDER</h3>
+            <h4>SL COMPUTER SUN</h4>
+            <p>Technology Education & YouTube Content Creation.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">PROJECT SHOWCASE</h2>
+    <div class="gallery">
+        <div class="project-item">
+            <div class="project-tag">Python</div>
+            <h3>FF Survival Game</h3>
+            <p>Gloo Walls & Sniper Logic</p>
+        </div>
+        <div class="project-item">
+            <div class="project-tag">Python</div>
+            <h3>Temple Run Remake</h3>
+            <p>Infinite Runner Logic</p>
+        </div>
+        <div class="project-item">
+            <div class="project-tag">Web Dev</div>
+            <h3>Beautiful Sri Lanka</h3>
+            <p>Multi-language Support Site</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">SERVICES & PRICING</h2>
+    <div class="pricing-container">
+        <div class="price-card">
+            <div style="background:var(--accent); color:black; font-size:0.7rem; font-weight:bold; border-radius:5px; padding:5px; position:absolute; top:10px; right:10px;">TOP DEAL</div>
+            <h3>Logo Design</h3>
+            <div class="price">Rs. 200</div>
+            <ul>
+                <li>Custom Logos for Shops</li>
+                <li>High Quality HD</li>
+                <li>Professional Concepts</li>
+            </ul>
+            <button class="btn-main" style="padding:10px 20px; font-size:0.9rem;" onclick="order('Logo Design (Rs. 200)')">Order Now</button>
+        </div>
+
+        <div class="price-card featured">
+            <div style="background:var(--primary); color:white; font-size:0.7rem; font-weight:bold; border-radius:5px; padding:5px; position:absolute; top:10px; right:10px;">BEST SELLER</div>
+            <h3>E-Commerce Web</h3>
+            <div class="price">Rs. 25,000</div>
+            <ul>
+                <li>Full Online Store</li>
+                <li>Payment System</li>
+                <li>Admin Dashboard</li>
+            </ul>
+            <button class="btn-main" style="padding:10px 20px; font-size:0.9rem;" onclick="order('E-Commerce Web (Rs. 25,000)')">Order Now</button>
+        </div>
+
+        <div class="price-card">
+            <h3>Mini Games</h3>
+            <div class="price">Rs. 500 - 10,000</div>
+            <ul>
+                <li>2D Survival/Runner</li>
+                <li>Custom Game Logic</li>
+                <li>Source Code Included</li>
+            </ul>
+            <button class="btn-main" style="padding:10px 20px; font-size:0.9rem;" onclick="order('Mini Game')">Order Now</button>
+        </div>
+    </div>
+
+    <div id="aboutBox" class="overlay">
+        <div class="about-box">
+            <span class="close-btn" onclick="closeAbout()">&times;</span>
+            <h2 style="color: var(--primary);">ABOUT ME</h2>
+            <p>I am <b>Induwara Dineth (Dinu)</b>, a 13-year-old developer from <b>Grade 8 (Kalawana National School)</b>.</p>
+            <p>I am a <b>Logo Designer, Full-Stack Web Developer, and Game Developer</b>. I use HTML, CSS, and JS. I also love <b>Python, C#, and C++</b>.</p>
+            <div style="background: #1a1a1a; padding: 15px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                <p style="margin:0; color:var(--accent);">Want to learn or need a service? Message me:</p>
+                <p style="font-size: 1.2rem; margin: 10px 0;"><b>0740979400</b></p>
+            </div>
+        </div>
+    </div>
+
+    <a href="javascript:void(0)" onclick="sendGeneralMsg()" class="whatsapp-float">
+        <span>MSG ME</span>
+    </a>
+
+    <script>
+        // Typewriter Animation
+        const roles = ["Logo Designer", "Full-Stack Developer", "Game Creator", "CEO at Dinuu"];
+        let count = 0; let index = 0; let currentText = ""; let letter = "";
+
+        (function type() {
+            if (count === roles.length) count = 0;
+            currentText = roles[count];
+            letter = currentText.slice(0, ++index);
+            document.querySelector("#typewriter").textContent = letter;
+            if (letter.length === currentText.length) {
+                count++; index = 0;
+                setTimeout(type, 2000);
+            } else {
+                setTimeout(type, 100);
+            }
+        }());
+
+        // Popup Functions
+        function openAbout() { document.getElementById("aboutBox").style.display = "flex"; }
+        function closeAbout() { document.getElementById("aboutBox").style.display = "none"; }
+
+        // Order/Message Logic
+        const phone = "94740979400";
+        function order(service) {
+            const msg = `Hello Induwara! I want to order your ${service} service.`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        function sendGeneralMsg() {
+            const msg = "Hello Induwara! I saw your official portfolio and I want to connect with you.";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
